@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Banner Tactics — Turn-Based Grid Battles</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">⚑</span><div><h1>Ember Banner Tactics</h1><p id="chapter-line">Chapter 1 · The Ford of Ashes</p></div></div>
+    <div id="phase-box"><span id="phase-label">PLAYER PHASE</span><span id="turn-label">Turn 1</span></div>
+    <div class="top-actions">
+      <button id="btn-help" type="button">? How to play</button>
+      <button id="btn-sound" type="button">♪ Sound on</button>
+      <button id="btn-restart" type="button">↻ Restart</button>
+      <button id="btn-end" type="button" class="primary">End Turn ⏎</button>
+    </div>
+  </header>
+  <main id="layout">
+    <section id="board-wrap">
+      <canvas id="board" width="768" height="576" aria-label="Tactics grid. Click a blue unit to see its movement and attack range."></canvas>
+      <div id="banner" class="hidden"><span id="banner-text">Player Phase</span></div>
+      <div id="overlay" class="hidden"></div>
+      <div id="hint">Click a <b class="blue">blue unit</b> — blue tiles are movement, red tiles are attack range. Then click a tile to move, a foe to strike.</div>
+    </section>
+    <aside id="side">
+      <section class="card" id="objective-card">
+        <h2>⚑ Objective</h2>
+        <p id="objective">Rout every enemy. If Lord Rowan falls, the banner falls with him.</p>
+        <div id="force-bars">
+          <div class="force"><span>Your banner</span><div class="bar"><i id="bar-player"></i></div><b id="count-player">6</b></div>
+          <div class="force enemy"><span>Enemy host</span><div class="bar"><i id="bar-enemy"></i></div><b id="count-enemy">6</b></div>
+        </div>
+      </section>
+      <section class="card" id="unit-card">
+        <h2 id="unit-title">No unit selected</h2>
+        <div id="unit-body"><p class="muted">Select a unit to inspect its class, movement, weapon range and skill. Hover any tile to read its terrain.</p></div>
+        <div id="unit-actions"></div>
+      </section>
+      <section class="card" id="order-card">
+        <h2>Turn order</h2>
+        <ol id="turn-order"></ol>
+      </section>
+      <section class="card" id="log-card">
+        <h2>Battle log</h2>
+        <ul id="log"></ul>
+      </section>
+    </aside>
+  </main>
+  <footer>Mouse: select · move · attack &nbsp;|&nbsp; Keyboard: arrows/WASD cursor, Enter confirm, Tab next unit, E end turn, Esc cancel &nbsp;|&nbsp; Forest &amp; castle grant defence — hold the high ground.</footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
